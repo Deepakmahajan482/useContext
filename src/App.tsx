@@ -1,16 +1,18 @@
 import React from 'react'
-import {useState,useEffect} from 'react'
-const App = () => {
-  const [Counter, setCounter] = useState(0)
-  useEffect(()=>{
-    document.title=`${Counter} new messages`
+import {createContext} from 'react'
+import Manage from './Manage';
 
-  })
+export const loginContext=createContext({name:"",class:""});
+const App = () => {
+
   return (
+    <loginContext.Provider value={{name:"deepak",class:"deeak"}}>
     <div>
-      <h1>{Counter} new messages</h1>
-      <button onClick={()=>{setCounter(m=>m+1)}}>click here </button>
+      <h1> new messages</h1>
+      <button>click here </button>
+      <Manage/>
     </div>
+    </loginContext.Provider>
   )
 }
 
